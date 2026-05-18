@@ -1,0 +1,67 @@
+{
+  "name": "symfony-twig-template-generator",
+  "displayName": "Symfony Twig Template Generator",
+  "description": "Create Twig pages for Symfony projects",
+  "version": "0.0.1",
+  "publisher": "titibemo",
+  "license": "MIT",
+  "icon": "images/symfony-twig-template-generator.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/titibemo/symfony-twig-template-generator"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:symfony-twig-template-generator.createTwigTemplate"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "symfony-twig-template-generator.createTwigTemplate",
+        "title": "Generate Twig Template"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "symfony-twig-template-generator.createTwigTemplate",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Symfony Twig Template Generator",
+      "properties": {
+        "symfonyTwigTemplateGenerator.openDirectly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open the created Twig file after creation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript": "^5.9.3",
+    "eslint": "^9.39.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
